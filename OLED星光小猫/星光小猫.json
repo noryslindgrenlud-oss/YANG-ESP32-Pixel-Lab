@@ -1,0 +1,40 @@
+{
+  "board": "esp",
+  "project": 5,
+  "parts": [
+    {
+      "id": "m1",
+      "t": 10,
+      "x": 543,
+      "y": 128,
+      "v": 0
+    }
+  ],
+  "wires": [
+    [
+      "m1.0",
+      "L0",
+      "#ea454c"
+    ],
+    [
+      "m1.1",
+      "L13",
+      "#334660"
+    ],
+    [
+      "m1.2",
+      "R5",
+      "#209a71"
+    ],
+    [
+      "m1.3",
+      "R2",
+      "#3275ee"
+    ]
+  ],
+  "x": 283,
+  "y": 40,
+  "baud": 115200,
+  "speed": 1,
+  "src": "// WireLab OLED · 星光小猫\nint frame = 0;\n\nvoid setup() {\n  oledBegin(21, 22, 0x3C);\n}\n\nvoid loop() {\n  oledClear();\n  int t = frame % 24;\n  int y = 18;\n  if (t >= 6 && t < 16) {\n    y = 16;\n  }\n\n  // 闪烁的星星\n  int s = 1;\n  if (frame % 12 < 6) {\n    s = 3;\n  }\n  oledRect(18-s, 18, s*2+1, 1);\n  oledRect(18, 18-s, 1, s*2+1);\n  oledRect(107+s, 29, 9-s*2, 1);\n  oledRect(111, 25+s, 1, 9-s*2);\n  oledPixel(31, 8);\n  oledPixel(98, 12);\n  oledPixel(9, 37);\n  oledPixel(119, 47);\n  oledPixel(27, 32);\n\n  // 尾巴左右摆动\n  int a = frame % 16;\n  if (a > 8) {\n    a = 16-a;\n  }\n  oledRect(80, 54, 16, 4);\n  oledRect(94, 50, 6, 6);\n  oledRect(98, 45, 5, 7);\n  oledRect(98+a/2, 40, 5, 8);\n  oledRect(98+a, 36, 5, 7);\n  oledRect(99+a, 35, 3, 1);\n\n  // 两只耳朵和脸的轮廓\n  oledRect(42, y-8, 2, 20);\n  oledRect(84, y-8, 2, 20);\n  oledRect(44, y-10, 4, 2);\n  oledRect(80, y-10, 4, 2);\n  oledRect(48, y-8, 2, 2);\n  oledRect(78, y-8, 2, 2);\n  oledRect(50, y-6, 2, 2);\n  oledRect(76, y-6, 2, 2);\n  oledRect(52, y-4, 2, 2);\n  oledRect(74, y-4, 2, 2);\n  oledRect(54, y-2, 20, 2);\n  oledRect(46, y-4, 2, 6);\n  oledRect(48, y-2, 2, 4);\n  oledRect(80, y-4, 2, 6);\n  oledRect(78, y-2, 2, 4);\n  oledRect(58, y, 2, 3);\n  oledRect(63, y, 2, 5);\n  oledRect(68, y, 2, 3);\n  oledRect(40, y+10, 2, 12);\n  oledRect(86, y+10, 2, 12);\n  oledRect(42, y+22, 2, 4);\n  oledRect(84, y+22, 2, 4);\n  oledRect(44, y+26, 4, 2);\n  oledRect(80, y+26, 4, 2);\n  oledRect(48, y+28, 32, 2);\n\n  // 眨眼\n  if (t == 3 || t == 4 || t == 18) {\n    oledRect(49, y+14, 8, 2);\n    oledRect(71, y+14, 8, 2);\n  } else {\n    oledRect(50, y+10, 6, 8);\n    oledRect(72, y+10, 6, 8);\n    oledRect(52, y+8, 2, 2);\n    oledRect(74, y+8, 2, 2);\n  }\n  oledRect(62, y+16, 4, 2);\n  oledRect(63, y+18, 2, 3);\n  oledRect(59, y+21, 4, 2);\n  oledRect(65, y+21, 4, 2);\n  oledRect(57, y+19, 2, 2);\n  oledRect(69, y+19, 2, 2);\n  oledRect(34, y+16, 13, 1);\n  oledRect(36, y+20, 10, 1);\n  oledRect(81, y+16, 13, 1);\n  oledRect(82, y+20, 10, 1);\n\n  // 两只爪子趴在窗台上\n  oledRect(44, y+28, 2, 54-y-28);\n  oledRect(82, y+28, 2, 54-y-28);\n  oledRect(46, 52, 10, 2);\n  oledRect(72, 52, 10, 2);\n  oledRect(44, 54, 2, 5);\n  oledRect(56, 54, 2, 5);\n  oledRect(70, 54, 2, 5);\n  oledRect(82, 54, 2, 5);\n  oledRect(49, 56, 1, 3);\n  oledRect(52, 56, 1, 3);\n  oledRect(75, 56, 1, 3);\n  oledRect(78, 56, 1, 3);\n  oledRect(17, 59, 94, 2);\n\n  // 爱心向上飘\n  if (t < 18) {\n    int h = 6-t/3;\n    oledRect(59, h, 4, 2);\n    oledRect(65, h, 4, 2);\n    oledRect(58, h+2, 12, 2);\n    oledRect(60, h+4, 8, 2);\n    oledRect(62, h+6, 4, 2);\n    oledRect(63, h+8, 2, 1);\n  }\n  oledShow();\n  frame = (frame+1) % 48;\n  delay(100);\n}\r\n"
+}
